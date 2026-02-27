@@ -1,0 +1,308 @@
+/* Quiz Page Styles */
+.quiz-page {
+    padding: var(--spacing-2xl) 0;
+    min-height: calc(100vh - 80px);
+}
+
+.quiz-header {
+    text-align: center;
+    margin-bottom: var(--spacing-3xl);
+}
+
+.quiz-header h1 {
+    font-size: var(--text-4xl);
+    margin-bottom: var(--spacing-sm);
+}
+
+.quiz-header p {
+    font-size: var(--text-lg);
+    color: var(--color-gray-light);
+}
+
+/* Quiz Selection */
+.quiz-selection {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--spacing-lg);
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.quiz-card {
+    text-align: center;
+    cursor: pointer;
+    transition: all var(--transition-base);
+    border: none;
+    outline: none;
+}
+
+.quiz-icon {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: var(--spacing-md);
+}
+
+.quiz-card h3 {
+    font-size: var(--text-xl);
+    margin-bottom: var(--spacing-sm);
+}
+
+.quiz-card>p {
+    font-size: var(--text-sm);
+    color: var(--color-gray-light);
+    margin-bottom: var(--spacing-md);
+}
+
+.quiz-meta {
+    font-size: var(--text-sm);
+    color: var(--color-primary-light);
+}
+
+/* Quiz Container */
+.quiz-container {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+/* Progress */
+.quiz-progress {
+    margin-bottom: var(--spacing-xl);
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: var(--spacing-sm);
+    font-size: var(--text-sm);
+    color: var(--color-gray-light);
+}
+
+.progress-bar {
+    height: 8px;
+    background: var(--color-dark-lighter);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--gradient-primary);
+    border-radius: var(--radius-full);
+    transition: width 0.5s ease;
+}
+
+/* Question Card */
+.question-card {
+    background: var(--gradient-card);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-2xl);
+}
+
+.question-text {
+    font-size: var(--text-xl);
+    margin-bottom: var(--spacing-xl);
+    line-height: 1.4;
+}
+
+.options-grid {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.option-btn {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md) var(--spacing-lg);
+    background: var(--color-dark-lighter);
+    border: 2px solid var(--color-gray);
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    text-align: left;
+    transition: all var(--transition-fast);
+    width: 100%;
+}
+
+.option-btn:hover:not(:disabled) {
+    border-color: var(--color-primary);
+    background: var(--color-primary-glow);
+}
+
+.option-btn.selected {
+    border-color: var(--color-primary);
+    background: var(--color-primary-glow);
+}
+
+.option-btn.correct {
+    border-color: var(--color-success);
+    background: rgba(16, 185, 129, 0.15);
+}
+
+.option-btn.incorrect {
+    border-color: var(--color-error);
+    background: rgba(239, 68, 68, 0.15);
+}
+
+.option-btn:disabled {
+    cursor: default;
+}
+
+.option-letter {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-gray);
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    font-size: var(--text-sm);
+    flex-shrink: 0;
+}
+
+.option-btn.correct .option-letter {
+    background: var(--color-success);
+}
+
+.option-btn.incorrect .option-letter {
+    background: var(--color-error);
+}
+
+.option-text {
+    flex: 1;
+    color: var(--color-white);
+}
+
+.option-icon {
+    font-size: var(--text-lg);
+    font-weight: 700;
+}
+
+/* Explanation */
+.explanation {
+    margin-top: var(--spacing-xl);
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-lg);
+    animation: fadeInUp 0.3s ease-out;
+}
+
+.explanation.correct {
+    background: rgba(16, 185, 129, 0.15);
+    border: 1px solid var(--color-success);
+}
+
+.explanation.incorrect {
+    background: rgba(239, 68, 68, 0.15);
+    border: 1px solid var(--color-error);
+}
+
+.explanation strong {
+    display: block;
+    margin-bottom: var(--spacing-sm);
+    color: var(--color-white);
+}
+
+.explanation p {
+    color: var(--color-gray-light);
+    margin: 0;
+    font-size: var(--text-sm);
+    line-height: 1.6;
+}
+
+/* Next Button */
+.next-btn {
+    width: 100%;
+    margin-top: var(--spacing-xl);
+    justify-content: center;
+}
+
+/* Current Score */
+.current-score {
+    text-align: center;
+    margin-top: var(--spacing-lg);
+    font-size: var(--text-sm);
+    color: var(--color-gray-light);
+}
+
+/* Quiz Complete */
+.quiz-complete-card {
+    max-width: 500px;
+    margin: 0 auto;
+    text-align: center;
+    background: var(--gradient-card);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-2xl);
+    padding: var(--spacing-3xl);
+}
+
+.complete-icon {
+    font-size: 4rem;
+    margin-bottom: var(--spacing-lg);
+}
+
+.quiz-complete-card h2 {
+    font-size: var(--text-3xl);
+    margin-bottom: var(--spacing-xl);
+}
+
+.score-display {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-lg);
+}
+
+.score-number {
+    font-size: var(--text-5xl);
+    font-weight: 800;
+}
+
+.score-message {
+    font-size: var(--text-xl);
+    font-weight: 600;
+}
+
+.score-bar {
+    height: 12px;
+    background: var(--color-gray);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+    margin-bottom: var(--spacing-xl);
+}
+
+.score-fill {
+    height: 100%;
+    border-radius: var(--radius-full);
+    transition: width 1s ease-out;
+}
+
+.complete-actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .quiz-header h1 {
+        font-size: var(--text-3xl);
+    }
+
+    .question-card {
+        padding: var(--spacing-lg);
+    }
+
+    .question-text {
+        font-size: var(--text-lg);
+    }
+
+    .quiz-complete-card {
+        padding: var(--spacing-xl);
+    }
+
+    .score-number {
+        font-size: var(--text-4xl);
+    }
+}
